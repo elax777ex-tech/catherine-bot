@@ -1,8 +1,23 @@
 import os
 import logging
+from flask import Flask
+from threading import Thread
 from telegram import InlineQueryResultArticle, InputTextMessageContent, InlineKeyboardMarkup, InlineKeyboardButton, Update
 from telegram.ext import ApplicationBuilder, InlineQueryHandler, CallbackQueryHandler, ContextTypes
 from telegram.constants import ParseMode
+
+app_flask = Flask('')
+
+@app_flask.route('/')
+def home():
+    return "Бот жив!"
+
+def run():
+    app_flask.run(host='0.0.0.0', port=8080)
+
+def keep_alive():
+    t = Thread(target=run)
+    t.start()
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -826,7 +841,9 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await query.edit_message_text(text, parse_mode=ParseMode.HTML)
 
-app = ApplicationBuilder().token(TOKEN).build()
-app.add_handler(InlineQueryHandler(inline_query))
-app.add_handler(CallbackQueryHandler(button))
-app.run_polling(allowed_updates=["inline_query", "callback_query"])
+if __name__ == '__main__':
+    keep_alive()
+    app = ApplicationBuilder().token(TOKEN).build()
+    app.add_handler(InlineQueryHandler(inline_query))
+    app.add_handler(CallbackQueryHandler(button))
+    app.run_polling(allowed_updates=["inline_query", "callback_query"])
