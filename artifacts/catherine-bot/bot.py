@@ -1,5 +1,6 @@
 import os
 import logging
+import keep_alive
 from telegram import InlineQueryResultArticle, InputTextMessageContent, InlineKeyboardMarkup, InlineKeyboardButton, Update
 from telegram.ext import ApplicationBuilder, InlineQueryHandler, CallbackQueryHandler, ContextTypes
 from telegram.constants import ParseMode
@@ -829,4 +830,5 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
 app = ApplicationBuilder().token(TOKEN).build()
 app.add_handler(InlineQueryHandler(inline_query))
 app.add_handler(CallbackQueryHandler(button))
+keep_alive.keep_alive()
 app.run_polling(allowed_updates=["inline_query", "callback_query"])
