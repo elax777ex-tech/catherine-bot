@@ -829,5 +829,4 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
 app = ApplicationBuilder().token(TOKEN).build()
 app.add_handler(InlineQueryHandler(inline_query))
 app.add_handler(CallbackQueryHandler(button))
-keep_alive.keep_alive()
 app.run_polling(allowed_updates=["inline_query", "callback_query"])
