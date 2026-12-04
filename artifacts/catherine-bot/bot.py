@@ -1,6 +1,5 @@
 import os
 import logging
-import keep_alive
 from telegram import InlineQueryResultArticle, InputTextMessageContent, InlineKeyboardMarkup, InlineKeyboardButton, Update
 from telegram.ext import ApplicationBuilder, InlineQueryHandler, CallbackQueryHandler, ContextTypes
 from telegram.constants import ParseMode
